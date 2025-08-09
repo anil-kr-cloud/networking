@@ -1,0 +1,46 @@
+Connect Cisco switch using console cable and putty.
+  # Connect the RJ45 connector to console port of Switch and  USB end to laptop.
+  # Find serial port no. by going device manager (com & LTP) option.
+  # open the putty and click on the serial option.
+  # Enter the serial com port no. which is check earlier.
+  # Click on open, switch access console will be visible.
+Change Hostname of switch 
+  # Login the switch by below command
+    # enable
+  # default hostname of all cisco switch is "switch"
+  # to change default hostname run the below command
+    # config t
+    # hostname sw-GF-HR
+Enable Password on CISCO Switch
+  # enable password p@ssword
+Create VLAN on Switch
+  # show vlan ( show all current vlan on switch if out of conf mode/previlege mode). 
+  # do show vlan ( if on the previlage mode).
+  # by default all port/interfaces of switch are blongs to vlan 1 named as default.
+  # enable | conf t
+  # vlan 10 (create vlan with vlan no: 10).
+Give name to VLAN.
+  # name IT ( give name IT to vlan-10).
+  # exit
+  # vlan 20
+  # name HR
+Assign interface to VLAN.
+  # conf t (go to previlege mode)
+  # interface fastEthernet 0/1 (select ethernet port) 
+  # switchport mode access ( make selected port as access port)
+  # switchport access vlan 10 ( assign access port to vlan 10)
+  # interface range fastEthernet 0/2-10 ( select rang of ethernet ports)
+  # switchport mode access 
+  # switchport access vlan 20 ( assign all selected range of ethernet ports to vlan 20)
+Assign IP address (range) to VLAN
+  # conf t
+  # interface vlan 10 ( select the interace of vlan 10)
+  # ip address 10.10.10.1 255.255.255.255.0 (give ip of vlan to end device default gateway)
+  # interface vlan20
+  # ip address 10.10.20.1 255.255.255.0
+Show ip of vlans/interfaces
+  # show ip interface brief  ( from out side the previlege mode)
+Enable inter-vlan routing 
+  # conf t
+  # ip routing ( this cmd will enable inter vlan routing)
+  
