@@ -1,1 +1,37 @@
+Configuring Trunk port to connect multiple switch together.
+  # Lab
+    # Required Two 48 ports swtiches.
+    # port 48 of switch1 will connect to port 48 of swtich 2.
+    # port 48 of both swtiches will configure as trunk port.
+    # vlan 20 will configure on swtich 1 and vlan 40 will configure on switch 2.
+    # vlan 20 and vlan 40 traffic can travel via a trunk link between both switches.
+    # connect pc/laptop on both vlan of swtich and test the ping communication.
+  # Lap setup
+    # Take the console of swtich1.
+    # go to previlabe mode
+      # enable
+      # show vlan
+      # create vlan 20 and vlan 40 on the switch1 as we created in the previous configurations.
+      # assign first 20 ethernet port to vlan20 and 11-20 for vlan 40.
+      # Check the existing trunk port on the switch by chmd 
+          # show interface trunk"
+      # check the configuration of a particular switch port(e.g port 48) 
+         # show run interface fastEthernet 0/48 "
+      # Convert the port to turnk port ( if required port is access port)
+        # conf t
+        # interface fastEthernet 0/48
+      # configure the encapsulation on the port
+        # switchport trunk encapsulation ?
+        # ? this will show tree options i) dot1q (ieee standard) ii) isl (cisco proprietry) iii) negotiate. we use option 1
+          # switchport trunk encapsulation dot1q
+        # now change the mode to trunk
+          # switchmode port trunk
+      # in same way configure the trunk port in swithch 2
+      # swtich has no encapsulation properties/functionality then run below cmd to disable the negosiation.
+          # switchport nonegotiate
+    
+  # finally check the ping between end devices connected with two swtiches.
+    
+        
+
 
